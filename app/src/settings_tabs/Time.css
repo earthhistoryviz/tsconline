@@ -53,7 +53,8 @@
   color: #ffffff;
   margin-top: "10px";
 }
-.generate-button {
+.generate-button,
+.reset-datapack-range-button {
   width: auto;
   height: auto;
   font-size: 0.85rem;
@@ -61,6 +62,7 @@
 .generate-button-container {
   display: flex;
   justify-content: flex-start;
+  gap: 10px;
   margin-bottom: 10px;
 }
 .time-settings-header-and-settings {

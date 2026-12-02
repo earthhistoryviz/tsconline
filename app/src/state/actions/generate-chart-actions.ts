@@ -20,7 +20,7 @@ import { ErrorCodes, ErrorMessages } from "../../util/error-codes";
 import { ChartSettings, ChartTabState, DatapackFetchParams } from "../../types";
 import { cloneDeep } from "lodash";
 import { getDatapackFromArray, purifyChartContent } from "../non-action-util";
-import { defaultChartZoomSettings } from "../../constants";
+import { defaultChartZoomSettings, defaultTimeSettings } from "../../constants";
 import { fetchUserHistoryMetadata } from "./user-actions";
 import { backendUrl } from "../../util/constant";
 
@@ -33,52 +33,75 @@ export const handlePopupResponse = action(
       from?: string;
     }
   ) => {
-    if (response) setDatapackTimeDefaults();
+    if (response) applyDatapackTimeSettings(undefined, false);
     compileChartRequest(navigate, options);
   }
 );
 
 type UnitValues = {
-  topStageAge: number;
-  baseStageAge: number;
-  verticalScale: number;
+  topStageAge?: number;
+  baseStageAge?: number;
+  unitsPerMY?: number;
 };
-function setDatapackTimeDefaults() {
+
+function applyDatapackTimeSettings(unit?: string, fallbackToDefaults = true) {
+  const timeSettingsUnits = Object.keys(state.settings.timeSettings);
+  const targetUnits = unit ? (timeSettingsUnits.includes(unit) ? [unit] : []) : timeSettingsUnits;
   const unitMap = new Map<string, UnitValues>();
 
-  // combine the datapacks and the min and max ages for their respective units
-  // (can't just min or max the time settings immediately, since we have to set it on top of the user settings)
+  for (const targetUnit of targetUnits) {
+    unitMap.set(targetUnit, {});
+  }
+
   for (const datapack of state.config.datapacks) {
     const pack = getDatapackFromArray(datapack, state.datapacks);
     if (!pack) continue;
-    const timeSettings = state.settings.timeSettings[pack.ageUnits];
-    if (!timeSettings) continue;
-    if (!unitMap.has(pack.ageUnits)) {
-      unitMap.set(pack.ageUnits, {
-        topStageAge: Number.MAX_SAFE_INTEGER,
-        baseStageAge: Number.MIN_SAFE_INTEGER,
-        verticalScale: Number.MIN_SAFE_INTEGER
-      });
+    const entry = unitMap.get(pack.ageUnits);
+    if (!entry) continue;
+
+    if (
+      typeof pack.topAge === "number" &&
+      Number.isFinite(pack.topAge) &&
+      typeof pack.baseAge === "number" &&
+      Number.isFinite(pack.baseAge)
+    ) {
+      entry.topStageAge = entry.topStageAge === undefined ? pack.topAge : Math.min(entry.topStageAge, pack.topAge);
+      entry.baseStageAge = entry.baseStageAge === undefined ? pack.baseAge : Math.max(entry.baseStageAge, pack.baseAge);
     }
-    const unitValues = unitMap.get(pack.ageUnits)!;
-    if ((pack.topAge || pack.topAge === 0) && (pack.baseAge || pack.baseAge === 0)) {
-      unitValues.topStageAge = Math.min(unitValues.topStageAge, pack.topAge);
-      unitValues.baseStageAge = Math.max(unitValues.baseStageAge, pack.baseAge);
+
+    if (typeof pack.verticalScale === "number" && Number.isFinite(pack.verticalScale) && pack.verticalScale > 0) {
+      entry.unitsPerMY =
+        entry.unitsPerMY === undefined ? pack.verticalScale : Math.max(entry.unitsPerMY, pack.verticalScale);
     }
-    if (pack.verticalScale) unitValues.verticalScale = Math.max(unitValues.verticalScale, pack.verticalScale);
+  }
+
+  if (fallbackToDefaults) {
+    for (const entry of unitMap.values()) {
+      if (entry.topStageAge === undefined || entry.baseStageAge === undefined) {
+        entry.topStageAge = defaultTimeSettings.topStageAge;
+        entry.baseStageAge = defaultTimeSettings.baseStageAge;
+      }
+      if (entry.unitsPerMY === undefined) {
+        entry.unitsPerMY = defaultTimeSettings.unitsPerMY;
+      }
+    }
   }
 
   // apply the combined values to the settings
-  for (const [unit, values] of unitMap) {
-    if (values.topStageAge !== Number.MAX_SAFE_INTEGER && values.baseStageAge !== Number.MIN_SAFE_INTEGER) {
-      generalActions.setBaseStageAge(values.baseStageAge, unit);
-      generalActions.setTopStageAge(values.topStageAge, unit);
+  for (const [unitKey, values] of unitMap) {
+    if (values.topStageAge !== undefined && values.baseStageAge !== undefined) {
+      generalActions.setBaseStageAge(values.baseStageAge, unitKey);
+      generalActions.setTopStageAge(values.topStageAge, unitKey);
     }
-    if (values.verticalScale !== Number.MIN_SAFE_INTEGER) {
-      generalActions.setUnitsPerMY(values.verticalScale, unit);
+    if (values.unitsPerMY !== undefined) {
+      generalActions.setUnitsPerMY(values.unitsPerMY, unitKey);
     }
   }
 }
+
+export const resetDatapackTimeSettings = action("resetDatapackTimeSettings", (unit?: string) => {
+  applyDatapackTimeSettings(unit, true);
+});
 
 // Shows the user a popup before chart generation if there are age spans on the datapack
 // only pops up if they are in the configure datapacks page, or not in the settings page
