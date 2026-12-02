@@ -216,5 +216,27 @@ Input highlights:
 - Required: title, description.
 
 ${SESSION_GUIDANCE}`
+  },
+
+  getDatapackManual: {
+    title: "Get Datapack Manual",
+    description: `Read the official manual and specification for writing TimeScale Creator (TSCreator / TSCOnline) datapacks.
+
+When to call:
+- Call prior to creating, formatting, or uploading a datapack via uploadDatapack to verify syntax, required header keys, allowed column tokens, cell column ordering, and formatting rules.
+- Call to view worked TSV examples or the machine-readable column schema.
+
+Topics:
+- "overview" / "index" (default): Core grammar, master header keys, allowed column types, and common pitfalls (from llms.txt).
+- "schema": Machine-readable JSON field definitions (column-fields.json).
+- "examples" / "all-formats": Full worked TSV workbook with every column type (all-column-formats.txt).
+- Column type tokens: "block", "event", "range", "chron", "sequence", "trend", "point", "point-overlay", "facies", "freehand", "freehand-overlay", "freehand-underlay", "blank", "transect".
+- "curve" is the manual page topic for point columns, not a type token. "patternwidths" is a global block, not a column type.
+- General: "file", "header", "structure", "ages", "images", "patterns", "mappacks", "charts", "exercises", "makers", "crossplot".
+
+Input:
+- { topic?: string, path?: string, sessionId?: string }
+
+${SESSION_GUIDANCE}`
   }
 } as const;
