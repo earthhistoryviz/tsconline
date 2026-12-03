@@ -79,7 +79,10 @@ describe("fetchDatapackManual", () => {
     });
 
     const res = await fetchDatapackManual({ topic: "overview", baseUrl: "https://example.com" });
-    expect(global.fetch).toHaveBeenCalledWith("https://example.com/llms.txt");
+    expect(global.fetch).toHaveBeenCalledWith(
+      "https://example.com/llms.txt",
+      expect.objectContaining({ redirect: "manual" })
+    );
     expect(res).toBe(mockText);
   });
 
@@ -92,7 +95,10 @@ describe("fetchDatapackManual", () => {
     });
 
     const res = await fetchDatapackManual({ topic: "schema", baseUrl: "https://example.com" });
-    expect(global.fetch).toHaveBeenCalledWith("https://example.com/schema/column-fields.json");
+    expect(global.fetch).toHaveBeenCalledWith(
+      "https://example.com/schema/column-fields.json",
+      expect.objectContaining({ redirect: "manual" })
+    );
     expect(res).toBe(mockJson);
   });
 
@@ -105,7 +111,10 @@ describe("fetchDatapackManual", () => {
     });
 
     const res = await fetchDatapackManual({ topic: "examples", baseUrl: "https://example.com" });
-    expect(global.fetch).toHaveBeenCalledWith("https://example.com/examples/all-column-formats.txt");
+    expect(global.fetch).toHaveBeenCalledWith(
+      "https://example.com/examples/all-column-formats.txt",
+      expect.objectContaining({ redirect: "manual" })
+    );
     expect(res).toBe(mockExamples);
   });
 
@@ -118,7 +127,10 @@ describe("fetchDatapackManual", () => {
     });
 
     const res = await fetchDatapackManual({ topic: "block", baseUrl: "https://example.com" });
-    expect(global.fetch).toHaveBeenCalledWith("https://example.com/guide/block");
+    expect(global.fetch).toHaveBeenCalledWith(
+      "https://example.com/guide/block",
+      expect.objectContaining({ redirect: "manual" })
+    );
     expect(res).toContain("# Block");
     expect(res).toContain("Block description");
   });
@@ -135,7 +147,10 @@ describe("fetchDatapackManual", () => {
       path: "/examples/famenne-transect.txt",
       baseUrl: "https://example.com"
     });
-    expect(global.fetch).toHaveBeenCalledWith("https://example.com/examples/famenne-transect.txt");
+    expect(global.fetch).toHaveBeenCalledWith(
+      "https://example.com/examples/famenne-transect.txt",
+      expect.objectContaining({ redirect: "manual" })
+    );
     expect(res).toBe(mockText);
   });
 

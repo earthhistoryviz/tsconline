@@ -888,12 +888,16 @@ export const createMCPServer = (authenticatedUser?: SharedUser) => {
       inputSchema: {
         topic: z
           .string()
+          .max(100)
+          .regex(/^(?:\/guide\/)?[a-zA-Z0-9-]+$/, "Invalid manual topic")
           .optional()
           .describe(
             "Manual topic to retrieve (e.g., 'overview', 'schema', 'examples', 'block', 'event', 'range', 'curve', 'facies', 'transect'). Defaults to 'overview'."
           ),
         path: z
           .string()
+          .max(200)
+          .regex(/^\/?[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)*(?:\.[a-zA-Z0-9]+)?$/, "Invalid manual path")
           .optional()
           .describe("Specific path on the manual site (e.g., '/examples/famenne-transect.txt' or '/guide/block')."),
         sessionId: z.string().optional().describe("Session ID from login tool for authenticated access")
