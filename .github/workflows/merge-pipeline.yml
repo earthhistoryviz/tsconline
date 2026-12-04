@@ -191,14 +191,14 @@ jobs:
           mkdir -p ~/.ssh
           echo "${{ secrets.JAVA_DEPLOY_KEY }}" > ~/.ssh/id_rsa
           chmod 600 ~/.ssh/id_rsa
-          echo -e "Host bitbucket.org\n\tAddKeysToAgent yes\n\tIdentityFile ~/.ssh/id_rsa" > ~/.ssh/config
+          echo -e "Host ssh.bitbucket.org\n\tAddKeysToAgent yes\n\tIdentityFile ~/.ssh/id_rsa" > ~/.ssh/config
           ssh-add ~/.ssh/id_rsa
-          ssh-keyscan -H bitbucket.org >> ~/.ssh/known_hosts
+          ssh-keyscan -H ssh.bitbucket.org >> ~/.ssh/known_hosts
 
       - name: Checkout code from Bitbucket
         if: github.event.pull_request.user.login != 'dependabot[bot]'
         run: |
-          git clone git@bitbucket.org:strat/tscreator.git
+          git clone git@ssh.bitbucket.org:strat/tscreator.git
 
       - name: Set up jdk
         if: github.event.pull_request.user.login != 'dependabot[bot]'
