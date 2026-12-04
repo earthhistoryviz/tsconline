@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "node .yarn/releases/yarn-4.0.2.cjs install",
+  "buildCommand": "node .yarn/releases/yarn-4.0.2.cjs workspace @tsconline/shared build && node .yarn/releases/yarn-4.0.2.cjs workspace @tsconline/app build",
+  "outputDirectory": "app/dist",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}

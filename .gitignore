@@ -18,3 +18,5 @@ test-results/
 # Documentation here: https://yarnpkg.com/features/zero-installs
 .pnp.*
 
+# Vercel CLI project link (created by `vercel link`)
+.vercel
