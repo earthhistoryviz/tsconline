@@ -1,7 +1,7 @@
-import { Box, CircularProgress, TextField, Typography } from "@mui/material";
+import { Box, TextField, Typography } from "@mui/material";
 import { observer } from "mobx-react-lite";
 import { FormControl, InputLabel, Select, MenuItem } from "@mui/material";
-import { CustomDivider, CustomTooltip } from "../components";
+import { CustomDivider } from "../components";
 import { useContext, useState } from "react";
 import { context } from "../state/index";
 import "./Time.css";
@@ -27,11 +27,8 @@ export const Time = observer(function Time() {
   const navigate = useNavigate();
   const location = useLocation();
   const { t } = useTranslation();
-  const isPreparingDatapacks =
-    state.isInitializing || state.loadingDatapacks || state.isProcessingDatapacks || state.isWaitingForInit;
-  const isGeneratingDisabled = state.loadingDatapacks || state.isProcessingDatapacks || state.isWaitingForInit;
   // check if processing, because timeSettings will be undefined while loading
-  if (state.isProcessingDatapacks || state.isWaitingForInit || allUnits.length === 0) {
+  if (state.isProcessingDatapacks) {
     return <Typography>{t("general-actions.loading")}</Typography>;
   }
   const currentUnit = state.settings.timeSettings[units] ? units : allUnits[0];
@@ -180,20 +177,15 @@ export const Time = observer(function Time() {
               onClick={() => actions.resetDatapackTimeSettings(currentUnit)}>
               {t("settings.time.interval.reset-range-and-scale")}
             </TSCButton>
-            <CustomTooltip title={isPreparingDatapacks ? t("loading.loading-datapacks") : ""}>
-              <span style={{ display: "inline-flex" }}>
-                <TSCButton
-                  buttonType="gradient"
-                  className="generate-button"
-                  disabled={isGeneratingDisabled}
-                  startIcon={isPreparingDatapacks ? <CircularProgress size={16} color="inherit" /> : undefined}
-                  onClick={async () => {
-                    await actions.generateChartAfterInit(navigate, location.pathname);
-                  }}>
-                  {t("button.generate")}
-                </TSCButton>
-              </span>
-            </CustomTooltip>
+            <TSCButton
+              buttonType="gradient"
+              className="generate-button"
+              disabled={state.loadingDatapacks || state.isWaitingForInit}
+              onClick={async () => {
+                await actions.generateChartAfterInit(navigate, location.pathname);
+              }}>
+              {t("button.generate")}
+            </TSCButton>
           </div>
         </Box>
       </Box>
