@@ -1,7 +1,7 @@
 import * as generalActions from "./general-actions";
 import { displayServerError } from "./util-actions";
 import { state } from "../state";
-import { action, runInAction } from "mobx";
+import { action, runInAction, toJS, when } from "mobx";
 import { fetcher } from "../../util";
 import {
   ChartRequest,
@@ -102,6 +102,30 @@ function applyDatapackTimeSettings(unit?: string, fallbackToDefaults = true) {
 export const resetDatapackTimeSettings = action("resetDatapackTimeSettings", (unit?: string) => {
   applyDatapackTimeSettings(unit, true);
 });
+
+export const setIsWaitingForInit = action("setIsWaitingForInit", (isWaitingForInit: boolean) => {
+  state.isWaitingForInit = isWaitingForInit;
+});
+
+/**
+ * Waits for app initialization (including default datapack loading) before processing
+ * datapacks and initiating chart generation.
+ */
+export const generateChartAfterInit = action(
+  "generateChartAfterInit",
+  async (navigate: NavigateFunction, pathname: string) => {
+    if (state.isInitializing) {
+      setIsWaitingForInit(true);
+      try {
+        await when(() => !state.isInitializing);
+      } finally {
+        setIsWaitingForInit(false);
+      }
+    }
+    await generalActions.processDatapackConfig(toJS(state.unsavedDatapackConfig));
+    initiateChartGeneration(navigate, pathname);
+  }
+);
 
 // Shows the user a popup before chart generation if there are age spans on the datapack
 // only pops up if they are in the configure datapacks page, or not in the settings page

@@ -12,10 +12,6 @@ export const Font = observer(function Font() {
   const { state } = useContext(context);
   const rootColumn = state.settingsTabs.renderColumns;
   const { t } = useTranslation();
-
-  const isChartGenerating =
-    state.chartTab.state.chartLoading || state.crossPlot.loading || state.crossPlot.state.chartLoading;
-
   return (
     <>
       {rootColumn ? (
@@ -28,15 +24,6 @@ export const Font = observer(function Font() {
           <div style={{ display: "flex", justifyContent: "center", alignItems: "center" }}>
             <LeafColumnFontMenu className="font-menu-setting-tab-config" column={rootColumn} />
           </div>
-        </div>
-      ) : isChartGenerating ? (
-        <div className="chart-root-not-available">
-          <Typography
-            sx={{
-              fontSize: theme.typography.pxToRem(18)
-            }}>
-            Waiting for the chart to generate...
-          </Typography>
         </div>
       ) : (
         <div className="chart-root-not-available">

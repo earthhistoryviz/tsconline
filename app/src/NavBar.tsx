@@ -6,6 +6,7 @@ import Toolbar from "@mui/material/Toolbar";
 import { styled, useTheme } from "@mui/material/styles";
 import HomeIcon from "@mui/icons-material/Home";
 import {
+  CircularProgress,
   Drawer,
   IconButton,
   List,
@@ -19,7 +20,7 @@ import {
   useMediaQuery
 } from "@mui/material";
 import { context } from "./state";
-import { TSCMenuItem, TSCButton } from "./components";
+import { CustomTooltip, TSCMenuItem, TSCButton } from "./components";
 import {
   Menu as MenuIcon,
   TableChart,
@@ -37,7 +38,6 @@ import "@szhsin/react-menu/dist/transitions/slide.css";
 import { SettingsMenuOptionLabels, assertSettingsTabs } from "./types";
 import Color from "color";
 import { AccountMenu } from "./account_settings/AccountMenu";
-import { toJS } from "mobx";
 import i18next from "i18next";
 import { useTranslation } from "react-i18next";
 import React from "react";
@@ -65,6 +65,9 @@ export const NavBar = observer(function Navbar() {
   const { anchorProps, hoverProps } = useHover(settingsMenuState.state, settingsMenuToggle);
   const [menuDrawerOpen, setMenuDrawerOpen] = React.useState(false);
   const { t } = useTranslation();
+  const isPreparingDatapacks =
+    state.isInitializing || state.loadingDatapacks || state.isProcessingDatapacks || state.isWaitingForInit;
+  const isGeneratingDisabled = state.loadingDatapacks || state.isProcessingDatapacks || state.isWaitingForInit;
   const menuItems = [
     { label: t("navBar.presets"), path: "/presets-view", icon: <Dataset />, className: "qsg-presets" },
     { label: t("navBar.datapacks"), path: "/datapacks", icon: <Dataset />, className: "qsg-datapacks" },
@@ -209,20 +212,23 @@ export const NavBar = observer(function Navbar() {
           </>
         )}
         <div style={{ flexGrow: 1 }} />
-        <TSCButton
-          buttonType="gradient"
-          disabled={state.loadingDatapacks}
-          startIcon={<AutoAwesome />}
-          onClick={async () => {
-            if (location.pathname !== "/crossplot") {
-              await actions.processDatapackConfig(toJS(state.unsavedDatapackConfig));
-              actions.initiateChartGeneration(navigate, location.pathname);
-            } else {
-              await actions.generateConvertedCrossPlotChart(navigate);
-            }
-          }}>
-          {t("button.generate-chart")}
-        </TSCButton>
+        <CustomTooltip title={isPreparingDatapacks ? t("loading.loading-datapacks") : ""}>
+          <span style={{ display: "inline-flex" }}>
+            <TSCButton
+              buttonType="gradient"
+              disabled={isGeneratingDisabled}
+              startIcon={isPreparingDatapacks ? <CircularProgress size={16} color="inherit" /> : <AutoAwesome />}
+              onClick={async () => {
+                if (location.pathname !== "/crossplot") {
+                  await actions.generateChartAfterInit(navigate, location.pathname);
+                } else {
+                  await actions.generateConvertedCrossPlotChart(navigate);
+                }
+              }}>
+              {t("button.generate-chart")}
+            </TSCButton>
+          </span>
+        </CustomTooltip>
 
         {state.isLoggedIn ? (
           <AccountMenu />
