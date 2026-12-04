@@ -6,7 +6,6 @@ import { useContext, useState } from "react";
 import { context } from "../state/index";
 import "./Time.css";
 import { useTranslation } from "react-i18next";
-import { toJS } from "mobx";
 import { TSCButton } from "../components";
 import { useNavigate, useLocation } from "react-router-dom";
 import { AnimatedTabs } from "../components/TSCAnimatedTabs";
@@ -181,9 +180,9 @@ export const Time = observer(function Time() {
             <TSCButton
               buttonType="gradient"
               className="generate-button"
+              disabled={state.loadingDatapacks || state.isWaitingForInit}
               onClick={async () => {
-                await actions.processDatapackConfig(toJS(state.unsavedDatapackConfig));
-                actions.initiateChartGeneration(navigate, location.pathname);
+                await actions.generateChartAfterInit(navigate, location.pathname);
               }}>
               {t("button.generate")}
             </TSCButton>
