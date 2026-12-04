@@ -37,7 +37,6 @@ import "@szhsin/react-menu/dist/transitions/slide.css";
 import { SettingsMenuOptionLabels, assertSettingsTabs } from "./types";
 import Color from "color";
 import { AccountMenu } from "./account_settings/AccountMenu";
-import { toJS } from "mobx";
 import i18next from "i18next";
 import { useTranslation } from "react-i18next";
 import React from "react";
@@ -211,12 +210,11 @@ export const NavBar = observer(function Navbar() {
         <div style={{ flexGrow: 1 }} />
         <TSCButton
           buttonType="gradient"
-          disabled={state.loadingDatapacks}
+          disabled={state.loadingDatapacks || state.isWaitingForInit}
           startIcon={<AutoAwesome />}
           onClick={async () => {
             if (location.pathname !== "/crossplot") {
-              await actions.processDatapackConfig(toJS(state.unsavedDatapackConfig));
-              actions.initiateChartGeneration(navigate, location.pathname);
+              await actions.generateChartAfterInit(navigate, location.pathname);
             } else {
               await actions.generateConvertedCrossPlotChart(navigate);
             }

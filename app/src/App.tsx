@@ -357,7 +357,7 @@ export default observer(function App() {
               onClose={() => actions.compileChartRequest(navigate, { from: location.pathname })}
             />
             <TSCDialogLoader
-              open={state.isProcessingDatapacks}
+              open={state.isProcessingDatapacks || state.isWaitingForInit}
               headerText={t("loading.loading-datapacks")}
               subHeaderText={t("loading.time")}
             />

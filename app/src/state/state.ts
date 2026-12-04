@@ -182,6 +182,7 @@ export type State = {
   snackbars: SnackbarInfo[];
   presetColors: string[];
   isProcessingDatapacks: boolean;
+  isWaitingForInit: boolean;
   skipInitialization: boolean;
   isInitializing: boolean;
   unsavedDatapackConfig: DatapackConfigForChartRequest[];
@@ -369,6 +370,7 @@ export const state = observable<State>({
   presetColors: JSON.parse(localStorage.getItem("savedColors") || JSON.stringify(defaultColors)),
   snackbars: [],
   isProcessingDatapacks: false,
+  isWaitingForInit: false,
   isInitializing: true,
   skipInitialization: false,
   unsavedDatapackConfig: [],
