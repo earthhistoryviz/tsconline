@@ -17,7 +17,7 @@
     "formdata": "^0.10.4",
     "node-fetch": "^3.3.2",
     "nodemon": "^3.1.10",
-    "zod": "3"
+    "zod": "4"
   },
   "scripts": {
     "build": "tsc -b",
