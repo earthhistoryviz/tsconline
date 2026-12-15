@@ -174,6 +174,14 @@ These are usually build outputs, caches, or runtime artifacts rather than source
 - `yarn test:charts` uses `playwright.config.ts` and starts a local stack through `yarn dev:playwright`.
 - Playwright startup depends on the backend and frontend both becoming available, so failures may be environment/setup related, not just test logic.
 
+## Vercel Previews
+
+- Vercel hosts frontend-only preview deployments of `app`. Build settings live in `vercel.json`. Its commands call the committed Yarn release (`.yarn/releases/yarn-4.0.2.cjs`) directly rather than relying on Corepack, which fails here because the root `package.json` is `"type": "module"`. Keep that path in sync if the Yarn version changes.
+- Vercel does not run `server` or `mcp`. Production builds call the backend on the same origin (`backendUrl` in `app/src/util/constant.ts`, `devSafeUrl` in `app/src/util.ts`), so on a `*.vercel.app` preview, API calls, login, and WebSocket chart generation do not work.
+- Use Vercel previews for UI and layout checks only. For full-stack PR previews, use the existing `/deploy` PR comment workflow (`.github/workflows/deploy-preview.yml`).
+- Previews require Vercel sign-in (deployment protection). Agents with the Vercel MCP server (`.mcp.json`, `https://mcp.vercel.com`) can read build logs and fetch protected preview URLs.
+- Do not store backend secrets in Vercel environment variables; Vercel MCP can read decrypted values.
+
 ## Documentation Rules
 
 - For docs work, prefer additive edits over rewrites unless explicitly asked.
