@@ -233,6 +233,8 @@ Topics:
 - Column type tokens: "block", "event", "range", "chron", "sequence", "trend", "point", "point-overlay", "facies", "freehand", "freehand-overlay", "freehand-underlay", "blank", "transect".
 - "curve" is the manual page topic for point columns, not a type token. "patternwidths" is a global block, not a column type.
 - General: "file", "header", "structure", "ages", "images", "patterns", "mappacks", "charts", "exercises", "makers", "crossplot".
+- Writing and uploading: "rules" (13 rules that prevent most failures), "size" (fitting under the 3000-character limit), "code", "upload", "troubleshooting".
+- Every datapack must be 3000 characters or fewer; check this before calling uploadDatapack.
 
 Input:
 - { topic?: string, path?: string, sessionId?: string }
