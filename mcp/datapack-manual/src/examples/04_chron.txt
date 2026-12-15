@@ -1,0 +1,8 @@
+Demo polarity	chron	100			on
+Composite	Primary	30
+	TOP		50.0
+	N	C1	51.2	Normal interval
+	R	C1	52.4
+	N	C2	54.0
+	U	C2	54.5
+	R	C3	56.9

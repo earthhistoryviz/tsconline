@@ -1,0 +1,9 @@
+Demo datums	event	150	210/240/250		on
+FAD
+	Species one	62.4		First appearance
+	Species two	58.1	dotted	Poorly constrained
+LAD
+	Species one	53.2
+	Species three	64.9	dashed		255/0/0	8
+EVENT
+	Acme of species two	56.0

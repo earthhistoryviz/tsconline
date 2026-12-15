@@ -32,7 +32,10 @@ export function assertPdfMimeType(mimeType: string | null): string {
   throw new Error(`Invalid pdf mime type: ${mimeType}`);
 }
 
-const DEFAULT_MANUAL_BASE_URL = "https://thunder-garden-otter-forge.grok.me";
+// AI edition of the TSCreator datapack manual, hosted on Vercel and built from one Markdown file.
+// Layout: /llms.txt (index), /schema/column-fields.json, /examples/*.txt, and /guide/<topic> served as
+// text/markdown, so no HTML conversion is needed. /validate_datapack.py checks a file before upload.
+const DEFAULT_MANUAL_BASE_URL = "https://tsc-datapack-manual.vercel.app";
 const MANUAL_FETCH_TIMEOUT_MS = 15_000;
 const MAX_MANUAL_RESPONSE_BYTES = 2 * 1024 * 1024; // 2 MB
 

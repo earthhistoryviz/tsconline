@@ -1,0 +1,127 @@
+{
+  "$comment": "Cell layout for TimeScale Creator datapack rows. Cells are TAB-separated, A = first cell. Derived from TSC_Datapack_AI_Manual.md sections 3-6. Every datapack file must be 3000 characters or fewer.",
+  "file": {
+    "encoding": "UTF-8",
+    "separator": "TAB",
+    "maxCharacters": 3000,
+    "blockSeparator": "one or more completely empty rows",
+    "colorFormat": "R/G/B, e.g. 255/255/0",
+    "ageUnitDefault": "Ma (older = bigger number)",
+    "caseSensitive": ["type tokens", "TOP", "SB", "MFS", "FAD", "LAD", "EVENT", "Primary", "on", "off"]
+  },
+  "masterHeader": {
+    "optional": true,
+    "row": ["key: (cell A, ends with colon)", "value (cell B)"],
+    "keys": {
+      "format version:": "1.3",
+      "date:": "DD/MM/YYYY",
+      "chart title:": "text",
+      "age units:": ["Ma", "ka", "m", "meters", "ft", "feet"],
+      "outcrop:": "ON (only for outcrops measured upward)",
+      "SetTop:": "number",
+      "SetBase:": "number",
+      "SetScale:": "number (cm per unit)",
+      "default chronostrat:": "UNESCO"
+    }
+  },
+  "columnHeader": {
+    "cells": [
+      {"cell": "A", "name": "title", "required": true, "note": "unique in the file"},
+      {"cell": "B", "name": "type", "required": true},
+      {"cell": "C", "name": "width", "required": false, "note": "integer pixels, 100 px = 3.33 cm"},
+      {"cell": "D", "name": "color", "required": false, "format": "R/G/B"},
+      {"cell": "E", "name": "notitle", "required": false, "values": ["notitle", ""]},
+      {"cell": "F", "name": "onoff", "required": false, "values": ["on", "off"], "note": "event and range columns are off by default"},
+      {"cell": "G", "name": "popup", "required": false}
+    ]
+  },
+  "groupRow": {
+    "cells": ["A suite title", "B literal ':'", "C.. exact titles of sub-columns", "optional _TITLE_OFF", "optional _METACOLUMN_OFF"],
+    "note": "own block, blank row after it; suites may nest"
+  },
+  "columnTypes": {
+    "block": {
+      "rows": [
+        {"kind": "top", "cells": ["", "TOP", "top age"]},
+        {"kind": "data", "cells": ["", "label", "base age", "line style: solid|dashed|dotted", "popup", "fill R/G/B", "merge flag 2", "uncertainty"]}
+      ],
+      "intervalSemantics": "each row gives the BASE age; start with a TOP row"
+    },
+    "blank": {"rows": [], "note": "header only; title must be unique"},
+    "event": {
+      "rows": [
+        {"kind": "subheader", "cells": ["FAD|LAD|EVENT"], "note": "alone on its row, uppercase, before each group of rows"},
+        {"kind": "data", "cells": ["", "name", "age", "line style", "popup", "font R/G/B", "priority 0-10", "uncertainty"]}
+      ]
+    },
+    "range": {
+      "headerNote": "color in cell D required",
+      "rows": [
+        {"kind": "data", "cells": ["", "taxon", "age", "TOP|missing|conjectured|rare|common|frequent|abundant|flood|sample|blank", "popup"]},
+        {"kind": "branch", "cells": ["", "parent", "age", "branch", "child name (must equal its range name)", "on|off", "branch label", "dashed|dotted", "node popup", "R/G/B", "priority 0-10"]}
+      ],
+      "note": "rows of one taxon are consecutive, no blank row between taxa"
+    },
+    "chron": {
+      "rows": [
+        {"kind": "series", "cells": ["series name", "Primary|Secondary", "width", "", "popup"]},
+        {"kind": "top", "cells": ["", "TOP", "", "top age"]},
+        {"kind": "data", "cells": ["", "N|R|U|No Data", "chron label", "base age", "popup"]}
+      ],
+      "note": "age is in cell D"
+    },
+    "sequence": {
+      "rows": [{"kind": "data", "cells": ["", "label", "SB|MFS", "age", "Major|Medium|Minor", "popup"]}],
+      "note": "high-frequency events"
+    },
+    "trend": {
+      "rows": [{"kind": "data", "cells": ["", "label", "SB|MFS", "age", "Major|Medium|Minor", "popup"]}],
+      "note": "low-frequency events"
+    },
+    "point": {
+      "rows": [
+        {"kind": "style", "optional": true, "cells": ["nopoints|rect|circle|cross", "line|noline|R/G/B", "nofill|R/G/B", "low", "high", "smoothed|notsmoothed"]},
+        {"kind": "data", "cells": ["", "age", "x value"]}
+      ],
+      "note": "age in cell B, value in cell C"
+    },
+    "point-overlay": {
+      "rows": [
+        {"kind": "style", "cells": ["nopoints|rect|circle|cross", "line|noline|R/G/B", "nofill|R/G/B", "low (same as main curve)", "high (same as main curve)", "smoothed|notsmoothed"]},
+        {"kind": "data", "cells": ["", "age", "x value"]}
+      ],
+      "note": "width must equal the main curve; place directly after the main point block"
+    },
+    "facies": {
+      "rows": [
+        {"kind": "series", "cells": ["group name", "Primary", "", "", "popup"]},
+        {"kind": "top", "cells": ["", "TOP", "", "top age"]},
+        {"kind": "data", "cells": ["", "pattern name", "formation", "base age", "popup", "member", "solid|dashed|dotted|wavy"]}
+      ],
+      "note": "pattern names from /guide/patterns"
+    },
+    "freehand": {
+      "rows": [{"kind": "image", "cells": ["image", "file name", "top age", "base age"]}],
+      "note": "width required"
+    },
+    "freehand-overlay": {
+      "rows": [
+        {"kind": "image", "cells": ["image", "file name", "top age", "base age"]},
+        {"kind": "polygon", "cells": ["POLYGON", "closed", "", "pattern"], "note": "followed by rows ['', x, age]"}
+      ],
+      "note": "draws on the column in the block directly above"
+    },
+    "freehand-underlay": {
+      "rows": [{"kind": "image", "cells": ["image", "file name", "top age", "base age"]}],
+      "note": "draws under the column in the block directly above"
+    },
+    "transect": {
+      "note": "generate with the Transect Maker (https://timescalecreator.org/tscmaker/); do not write by hand"
+    },
+    "patternwidths": {
+      "header": ["patternwidths", "patternwidths"],
+      "rows": [{"kind": "data", "cells": ["", "pattern name", "width percent 50-100"]}],
+      "note": "global block, not a column type"
+    }
+  }
+}

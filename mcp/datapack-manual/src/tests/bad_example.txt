@@ -1,0 +1,32 @@
+chart title:	Bad
+SetTop:	abc
+
+Zones	blok	80
+	TOP	1
+
+Zones2	block	wide	255,255,0		maybe
+	TOP	1
+X	A	5
+	B	five	solidish
+
+Ev	event	100
+	No header kind	3
+lad
+	Q	4
+
+Seq	sequence
+		SB	5	Huge
+
+Rng	range
+	P	1	branch
+	P	2	rare	ghost
+
+Fac	facies
+	Sandstone	Fm	3			curvy
+
+Ch	chron
+	X	lab	3
+
+Pt	point
+nopoints	line
+	1

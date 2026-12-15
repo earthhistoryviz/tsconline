@@ -1,0 +1,6 @@
+Demo zones	block	80	240/240/240		on	Popup text for the column title
+	TOP	50.0
+	Zone A	55.0		Popup for Zone A	255/255/179
+	Zone B	60.5	dashed	Boundary is uncertain	255/255/115
+	Zone C	66.0			255/255/102
+	Zone D	70.0
