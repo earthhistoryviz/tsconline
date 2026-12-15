@@ -1,0 +1,156 @@
+format version:	1.3
+chart title:	Rome 753 BC to AD 1453
+age units:	ka
+SetTop:	0.5
+SetBase:	2.8
+SetScale:	100
+
+Roman timeline	:	Roman periods	Kings and Republic	Imperial dynasties	Notable rulers	Political and cultural events	Wars and battles
+
+Roman periods	block	110			on	Ages in ka = thousands of years before AD 2000. BC year X = (1999+X)/1000 ka; AD year Y = (2000-Y)/1000 ka.
+	TOP	0.547
+	Eastern Roman (Byzantine) Empire	1.524		AD 476-1453: the Eastern Empire continues after the fall of the West until the Ottoman conquest of Constantinople.	200/215/240
+	Divided Empire	1.605		AD 395-476: permanent split into Western and Eastern empires after Theodosius I.	210/225/190
+	Dominate	1.716		AD 284-395: Late Empire from Diocletian; Tetrarchy, Constantine, Christianization.	230/230/160
+	Principate	2.026		27 BC-AD 284: early Empire from Augustus to the Crisis of the Third Century.	255/240/170
+	Republic	2.508		509-27 BC: rule by elected magistrates and the Senate.	255/220/180
+	Regal period	2.752	dashed	753-509 BC: rule by seven kings (traditional dates).	240/200/200
+
+Kings and Republic	block	130			on	Phases of the Republic and the seven kings (regnal dates are traditional)
+	TOP	2.026
+	Late Republic	2.132		133-27 BC: from the Gracchi to Augustus; civil wars.	255/210/160
+	Middle Republic	2.263		264-133 BC: Punic Wars and Mediterranean expansion.	255/225/185
+	Early Republic	2.508		509-264 BC: Conflict of the Orders and conquest of Italy.	255/238/210
+	Tarquinius Superbus	2.534	dashed	535-509 BC (traditional)	240/215/215
+	Servius Tullius	2.577	dashed	578-535 BC (traditional)	235/205/205
+	Tarquinius Priscus	2.615	dashed	616-579 BC (traditional)	240/215/215
+	Ancus Marcius	2.641	dashed	642-617 BC (traditional)	235/205/205
+	Tullus Hostilius	2.672	dashed	673-642 BC (traditional)	240/215/215
+	Numa Pompilius	2.714	dashed	715-673 BC (traditional)	235/205/205
+	Romulus	2.752	dashed	753-716 BC (legendary founder)	240/215/215
+
+Imperial dynasties	block	150			on	Ruling dynasties; after AD 395 the Eastern (Byzantine) line is shown
+	TOP	0.547
+	Palaiologan	0.739		AD 1261-1453	205/195/235
+	Laskarid (exile in Nicaea)	0.796	dashed	AD 1204-1261: Constantinople held by the Latin Empire	225/225/225
+	Angelid	0.815		AD 1185-1204	205/195/235
+	Komnenian	0.919		AD 1081-1185	190/180/225
+	Doukid and others	0.944		AD 1056-1081	205/195/235
+	Macedonian	1.133		AD 867-1056	190/180/225
+	Amorian	1.180		AD 820-867	205/195/235
+	Isaurian and Nikephorian	1.283		AD 717-820	190/180/225
+	Twenty Years' Anarchy	1.305		AD 695-717	225/225/225
+	Heraclian	1.390		AD 610-695 (restored 705-711)	205/195/235
+	Justinian dynasty	1.482		AD 518-602 (then Phocas 602-610)	190/180/225
+	Leonid	1.543		AD 457-518	205/195/235
+	Theodosian	1.621		AD 379-457 (in the West to 455)	190/210/190
+	Valentinianic	1.637		AD 363-379 (includes Jovian)	210/230/200
+	Constantinian	1.694		AD 306-363	190/210/190
+	Tetrarchy	1.716		AD 284-306: Diocletian and his co-emperors	210/230/200
+	Crisis of the Third Century	1.765		AD 235-284	225/225/225
+	Severan	1.807		AD 193-235	255/235/150
+	Nerva-Antonine	1.904		AD 96-192	255/245/190
+	Flavian	1.931		AD 69-96	255/235/150
+	Year of the Four Emperors	1.932		AD 68-69	225/225/225
+	Julio-Claudian	2.026		27 BC-AD 68	255/245/190
+
+Notable rulers	range	170	255/250/240		on	Reigns of selected rulers
+	Julius Caesar	2.043	TOP
+	Julius Caesar	2.048		Dictator 49-44 BC
+	Augustus	1.986	TOP
+	Augustus	2.026		First emperor; 27 BC-AD 14
+	Tiberius	1.963	TOP
+	Tiberius	1.986		AD 14-37
+	Nero	1.932	TOP
+	Nero	1.946		AD 54-68; last Julio-Claudian
+	Vespasian	1.921	TOP
+	Vespasian	1.931		AD 69-79; began the Colosseum
+	Trajan	1.883	TOP
+	Trajan	1.902		AD 98-117; greatest territorial extent
+	Hadrian	1.862	TOP
+	Hadrian	1.883		AD 117-138; Hadrian's Wall
+	Marcus Aurelius	1.820	TOP
+	Marcus Aurelius	1.839		AD 161-180; last of the Five Good Emperors
+	Septimius Severus	1.789	TOP
+	Septimius Severus	1.807		AD 193-211
+	Aurelian	1.725	TOP
+	Aurelian	1.730		AD 270-275; reunited the empire
+	Diocletian	1.695	TOP
+	Diocletian	1.716		AD 284-305; created the Tetrarchy
+	Constantine I	1.663	TOP
+	Constantine I	1.694		AD 306-337; first Christian emperor
+	Theodosius I	1.605	TOP
+	Theodosius I	1.621		AD 379-395; last ruler of a united empire
+	Justinian I	1.435	TOP
+	Justinian I	1.473		AD 527-565; law code and reconquests
+	Heraclius	1.359	TOP
+	Heraclius	1.390		AD 610-641
+	Basil II	0.975	TOP
+	Basil II	1.024		AD 976-1025
+	Alexios I Komnenos	0.882	TOP
+	Alexios I Komnenos	0.919		AD 1081-1118
+	Constantine XI	0.547	TOP
+	Constantine XI	0.551		AD 1449-1453; last emperor
+
+Political and cultural events	event	230			on
+EVENT
+	Founding of Rome (753 BC)	2.752	dashed	Traditional date; Romulus	255/0/0	10
+	Republic founded (509 BC)	2.508		Tarquinius Superbus expelled		10
+	First secession of the plebs (494 BC)	2.493		Creation of the tribunes of the plebs		4
+	Law of the Twelve Tables (450 BC)	2.449		First written Roman law code (451-450 BC)		6
+	Via Appia begun (312 BC)	2.311		First great Roman road		4
+	Tiberius Gracchus killed (133 BC)	2.132		Start of the Late Republic crisis		7
+	Marian army reforms (107 BC)	2.106	dotted	Traditional date of the reforms		5
+	Sulla dictator (82 BC)	2.081				6
+	First Triumvirate (60 BC)	2.059		Caesar with Pompey and Crassus		6
+	Caesar assassinated (44 BC)	2.043		Ides of March	255/0/0	10
+	Octavian named Augustus (27 BC)	2.026		Start of the Empire	255/0/0	10
+	Death of Augustus (AD 14)	1.986				6
+	Great Fire of Rome (AD 64)	1.936		Under Nero		5
+	Vesuvius buries Pompeii (AD 79)	1.921				6
+	Colosseum inaugurated (AD 80)	1.920		Under Titus		5
+	Empire at greatest extent (AD 117)	1.883		Under Trajan		8
+	Hadrian's Wall begun (AD 122)	1.878				5
+	Antonine Plague (AD 165)	1.835				5
+	Citizenship for all free men (AD 212)	1.788		Constitutio Antoniniana of Caracalla		6
+	Tetrarchy established (AD 293)	1.707		Rule by two Augusti and two Caesars		6
+	Edict of Milan (AD 313)	1.687		Toleration of Christianity		8
+	Council of Nicaea (AD 325)	1.675				6
+	Constantinople dedicated (AD 330)	1.670		New capital in the East		9
+	Christianity made state religion (AD 380)	1.620		Edict of Thessalonica		7
+	Final division of East and West (AD 395)	1.605		On the death of Theodosius I		9
+	Last Western emperor deposed (AD 476)	1.524		Odoacer deposes Romulus Augustulus	255/0/0	10
+	Code of Justinian (AD 529)	1.471		Corpus Juris Civilis (first edition)		7
+	Hagia Sophia completed (AD 537)	1.463				6
+	Plague of Justinian (AD 541)	1.459				6
+	East and West church schism (AD 1054)	0.946		Great Schism		6
+
+Wars and battles	event	230	250/235/235		on
+EVENT
+	Gallic sack of Rome (c. 390 BC)	2.386	dashed	Dated 390 BC (Varro) or 387 BC (modern)		6
+	Samnite Wars begin (343 BC)	2.342				3
+	First Punic War begins (264 BC)	2.263				7
+	Hannibal crosses the Alps (218 BC)	2.217		Second Punic War		7
+	Battle of Cannae (216 BC)	2.215				8
+	Battle of Zama (202 BC)	2.201		Scipio defeats Hannibal		8
+	Carthage and Corinth destroyed (146 BC)	2.145				8
+	Social War begins (91 BC)	2.090				5
+	Spartacus revolt (73 BC)	2.072				5
+	Caesar crosses the Rubicon (49 BC)	2.048		Civil war begins		9
+	Battle of Actium (31 BC)	2.030		Octavian defeats Antony and Cleopatra		9
+	Battle of the Teutoburg Forest (AD 9)	1.991		Three legions lost		7
+	Conquest of Britain begins (AD 43)	1.957		Under Claudius		6
+	Jerusalem destroyed (AD 70)	1.930		First Jewish-Roman War		6
+	Valerian captured by Persia (AD 260)	1.740		Shapur I		5
+	Battle of the Milvian Bridge (AD 312)	1.688		Constantine defeats Maxentius		7
+	Battle of Adrianople (AD 378)	1.622		Goths kill Valens		8
+	Visigoths sack Rome (AD 410)	1.590		Alaric		9
+	Battle of the Catalaunian Plains (AD 451)	1.549		Attila checked		6
+	Vandals sack Rome (AD 455)	1.545				6
+	Reconquest of Italy completed (AD 554)	1.446		End of the Gothic War		5
+	Battle of Yarmouk (AD 636)	1.364		Arab conquest of the Levant		6
+	Arab siege of Constantinople (AD 717)	1.283		Siege of 717-718 repulsed		5
+	Battle of Manzikert (AD 1071)	0.929		Seljuk victory		7
+	Fourth Crusade sacks Constantinople (AD 1204)	0.796				8
+	Constantinople recaptured (AD 1261)	0.739		Michael VIII Palaiologos		6
+	Fall of Constantinople (AD 1453)	0.547		Ottoman conquest	255/0/0	10

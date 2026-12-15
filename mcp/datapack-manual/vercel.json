@@ -1,0 +1,21 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "python3 build.py",
+  "outputDirectory": "public",
+  "headers": [
+    {
+      "source": "/guide/(.*)",
+      "headers": [{ "key": "Content-Type", "value": "text/markdown; charset=utf-8" }]
+    },
+    {
+      "source": "/(llms.txt|manual.md|examples/.*)",
+      "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }]
+    },
+    {
+      "source": "/(validate_datapack.py|make_examples.py)",
+      "headers": [{ "key": "Content-Type", "value": "text/x-python; charset=utf-8" }]
+    }
+  ]
+}

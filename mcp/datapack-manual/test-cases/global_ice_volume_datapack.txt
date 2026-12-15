@@ -1,0 +1,71 @@
+chart title:	Global Ice Volume, last 450 ka
+age units:	ka
+SetTop:	0
+SetBase:	450
+SetScale:	0.12
+
+Ice Ages	:	Ice volume	MIS	Ice events
+
+Ice volume	point	150			on	Global land ice in m sea-level equivalent (SLE). Today ~66 m: Antarctica 57.9, Greenland 7.4. 1 m SLE = ~362,000 Gt
+nopoints	line	190/220/255	0	210	notsmoothed
+	0	66
+	6	66
+	8	81
+	10	106
+	11.5	126
+	14.3	146
+	14.6	166
+	16.5	176
+	21	200
+	29	186
+	31	146
+	40	141
+	50	131
+	65	156
+	75	106
+	81	86
+	90	121
+	100	86
+	110	116
+	123	61
+	135	146
+	145	186
+	160	166
+	175	176
+	200	91
+	215	86
+	230	146
+	243	81
+	265	176
+	300	106
+	325	61
+	350	181
+	375	126
+	405	56
+	430	126
+	445	191
+
+MIS	block	60			on
+	TOP	0
+	MIS 1	14			255/215/170
+	MIS 2	29			180/205/255
+	MIS 3	57			215/225/240
+	MIS 4	71			180/205/255
+	MIS 5	130			255/215/170
+	MIS 6	191			180/205/255
+	MIS 7	243			255/215/170
+	MIS 8	300			180/205/255
+	MIS 9	337			255/215/170
+	MIS 10	374			180/205/255
+	MIS 11	424			255/215/170
+	MIS 12	478			180/205/255
+
+Ice events	event	140			on
+EVENT
+	Meltwater pulse 1A	14.5		Rapid rise of ~15 m in a few centuries
+	Last Glacial Maximum	21		Sea level -134 m (Lambeck 2014)
+	~40 m fall in <2 ka	30
+	Last Interglacial	123		Sea level a few m above today
+	Penultimate glacial max	145
+	MIS 11 highstand	405
+	MIS 12 lowstand	445

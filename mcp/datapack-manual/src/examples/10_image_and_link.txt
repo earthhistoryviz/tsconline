@@ -1,0 +1,3 @@
+Demo with image and link	event	220			on
+EVENT
+	Fossil <img align="middle" width="40" src="thumb.png">	55.0		Popup text<br><img align="middle" src="thumb.png"><br><a href="https://example.org/fossil" target="_new">details</a>

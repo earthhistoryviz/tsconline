@@ -1,0 +1,79 @@
+format version:	1.3
+age units:	ka
+chart title:	Rome 753 BC-AD 1453
+SetTop:	0.5
+SetBase:	2.8
+SetScale:	100
+
+Roman periods	block	110			on	Ages in ka before AD 2000
+	TOP	0.547
+	Byzantine Empire	1.524		AD 476-1453	200/215/240
+	Divided Empire	1.605		AD 395-476	210/225/190
+	Dominate	1.716		AD 284-395	230/230/160
+	Principate	2.026		27 BC-AD 284	255/240/170
+	Republic	2.508		509-27 BC	255/220/180
+	Kingdom	2.752	dashed	753-509 BC	240/200/200
+
+Dynasties	block	140			on
+	TOP	0.547
+	Palaiologan	0.739
+	Latin and Nicaea	0.796	dashed
+	Komnenian and Angelid	0.919
+	Macedonian and Doukid	1.133
+	Isaurian and Amorian	1.283
+	Heraclian and successors	1.390
+	Justinian	1.482
+	Leonid	1.543
+	Theodosian	1.621
+	Constantinian and Valentinian	1.694
+	Tetrarchy	1.716
+	Third Century Crisis	1.765
+	Severan	1.807
+	Nerva-Antonine	1.904
+	Flavian	1.931
+	Julio-Claudian	2.026
+
+Rulers	range	120	255/250/240		on
+	Augustus (27 BC-AD 14)	1.986	TOP
+	Augustus (27 BC-AD 14)	2.026
+	Trajan (AD 98-117)	1.883	TOP
+	Trajan (AD 98-117)	1.902
+	Diocletian (AD 284-305)	1.695	TOP
+	Diocletian (AD 284-305)	1.716
+	Constantine I (AD 306-337)	1.663	TOP
+	Constantine I (AD 306-337)	1.694
+	Justinian I (AD 527-565)	1.435	TOP
+	Justinian I (AD 527-565)	1.473
+	Constantine XI (AD 1449-1453)	0.547	TOP
+	Constantine XI (AD 1449-1453)	0.551
+
+Key events	event	230			on
+EVENT
+	Founding of Rome (753 BC)	2.752	dashed
+	Republic founded (509 BC)	2.508
+	Twelve Tables (450 BC)	2.449
+	Gallic sack of Rome (c. 390 BC)	2.386	dashed
+	First Punic War (264 BC)	2.263
+	Battle of Cannae (216 BC)	2.215
+	Battle of Zama (202 BC)	2.201
+	Carthage destroyed (146 BC)	2.145
+	Tiberius Gracchus killed (133 BC)	2.132
+	Caesar crosses the Rubicon (49 BC)	2.048
+	Caesar assassinated (44 BC)	2.043
+	Battle of Actium (31 BC)	2.030
+	Augustus first emperor (27 BC)	2.026
+	Teutoburg Forest (AD 9)	1.991
+	Vesuvius buries Pompeii (AD 79)	1.921
+	Greatest extent under Trajan (AD 117)	1.883
+	Citizenship for all free men (AD 212)	1.788
+	Edict of Milan (AD 313)	1.687
+	Constantinople founded (AD 330)	1.670
+	Battle of Adrianople (AD 378)	1.622
+	Empire divided (AD 395)	1.605
+	Visigoths sack Rome (AD 410)	1.590
+	Vandals sack Rome (AD 455)	1.545
+	Last Western emperor deposed (AD 476)	1.524
+	Code of Justinian (AD 529)	1.471
+	Battle of Manzikert (AD 1071)	0.929
+	Crusaders sack Constantinople (AD 1204)	0.796
+	Fall of Constantinople (AD 1453)	0.547

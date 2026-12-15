@@ -1,0 +1,9 @@
+Demo lithology	facies	200			on
+Upper Group	Primary			Popup for the group
+	TOP		50.0
+	Sandstone	Alpha Fm	54.0	LITHOLOGY=sand. CALIBRATION=base is at 54 Ma	Top Mbr
+	Claystone	Beta Fm	58.5	LITHOLOGY=dark clay		dashed
+Lower Group	Primary
+	Limestone	Gamma Fm	63.0			wavy
+	Gap	Gap	64.0
+	Conglomerate	Delta Fm	68.0
