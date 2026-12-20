@@ -1,0 +1,52 @@
+format version:	1.3
+chart title:	Five Major Large Igneous Provinces
+SetTop:	60
+SetBase:	260
+
+Major Large Igneous Provinces	:	LIP Eruptive Phases	Linked Crises	Magma Volume
+
+LIP Eruptive Phases	block	160	245/240/235		on	Main-phase ages (U-Pb, Ar-Ar)
+	TOP	65.5
+	Deccan Traps	66.4		India. ~66.4-65.5 Ma; >1 Mkm3	230/120/80
+	TOP	120
+	Ontong Java Plateau	123		W Pacific oceanic plateau. ~123-120 Ma; largest LIP	90/140/200
+	TOP	182.3
+	Karoo-Ferrar	184.2		S Africa & Antarctica. ~184.2-182.3 Ma; ~2.5 Mkm3	200/170/90
+	TOP	200.9
+	CAMP	201.6		Central Atlantic Magmatic Province. ~201.6-200.9 Ma; ~2-3 Mkm3	150/110/170
+	TOP	250.2
+	Siberian Traps	252.3		N Russia. ~252.3-250.2 Ma; ~1-4 Mkm3	180/60/60
+
+Linked Crises	event	170	255/250/235		on	Extinctions and anoxic events tied to each LIP
+EVENT
+	K-Pg mass extinction	66.04		Deccan + Chicxulub impact
+	OAE 1a (Selli)	120.2	dashed	Ontong Java volcanism
+	Toarcian OAE	183.0	dashed	Karoo-Ferrar volcanism
+	End-Triassic extinction	201.5		CAMP CO2 release
+	End-Permian extinction	251.9		Largest extinction; Siberian Traps
+
+Magma Volume	point	100	240/248/255		on	Approx. volume, million km3 (uncertain)
+nopoints	line	230/120/80	0	55	notsmoothed
+	60	0
+	65.5	0
+	65.5	1
+	66.4	1
+	66.4	0
+	120	0
+	120	50
+	123	50
+	123	0
+	182.3	0
+	182.3	2.5
+	184.2	2.5
+	184.2	0
+	200.9	0
+	200.9	2.5
+	201.6	2.5
+	201.6	0
+	250.2	0
+	250.2	3
+	252.3	3
+	252.3	0
+	260	0
+

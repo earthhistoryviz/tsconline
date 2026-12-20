@@ -16,8 +16,13 @@ They are for the team only. `.vercelignore` keeps this folder off the public man
 | `napoleon_datapack.txt` | Napoleon's campaigns, 1796-1815 | ka, very short window | 2 block, event | 1,720 | Pass |
 | `rome_datapack_v1.txt` | Rome, 753 BC to AD 1453 (first attempt) | ka | 3 block, range, 2 event | 8,278 | **1 error** |
 | `rome_datapack_v2.txt` | Rome, 753 BC to AD 1453 (trimmed) | ka | 2 block, range, event | 2,433 | Pass |
+| `large_igneous_provinces_datapack.txt` | Five major large igneous provinces (Siberian Traps, CAMP, Karoo-Ferrar, Ontong Java, Deccan) | Ma, 60-260 | block (eruptive phases), event (linked extinctions and anoxic events), point (magma volume), group row | 1,422 | Pass |
 
-The three geology cases test the manual's core use. Napoleon and Rome test a human-history
+`large_igneous_provinces_datapack.txt` is from the live demo given to the team. Beyond the LIP
+ages, Claude added two columns on its own: the extinctions and anoxic events tied to each
+province, and an approximate magma-volume curve.
+
+The other geology cases test the manual's core use. Napoleon and Rome test a human-history
 timeline, which needs `ka` units and a tight `SetTop`/`SetBase` window.
 
 ## What the failures show
