@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TSC Datapack Manual</title>
+<meta name="description" content="How an AI agent writes a valid TimeScale Creator datapack and uploads it to tsconline.">
+<style>
+  :root { --bg:#fbfaf7; --fg:#1d1d1b; --muted:#5f5d57; --line:#e2ded5; --code:#f1eee7; --accent:#8e6f3e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#161615; --fg:#ebe8e1; --muted:#a29e94; --line:#34322e; --code:#23221f; --accent:#d0b07a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 32px 16px 80px; }
+  header { border-bottom:1px solid var(--line); padding-bottom:20px; margin-bottom:24px; }
+  header h1 { margin:0 0 6px; font-size:1.6rem; }
+  header p { margin:0; color:var(--muted); }
+  nav { display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:14px; font-size:.9rem; }
+  a { color:var(--accent); }
+  pre, code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:.88em; }
+  pre { background:var(--code); padding:12px 14px; border-radius:6px; overflow-x:auto; }
+  code { background:var(--code); padding:1px 4px; border-radius:3px; }
+  pre code { background:none; padding:0; }
+  table { border-collapse:collapse; width:100%; display:block; overflow-x:auto; font-size:.92rem; }
+  th, td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+  h2 { margin-top:2.2em; padding-top:.6em; border-top:1px solid var(--line); }
+  hr { display:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>TimeScale Creator Datapack Manual</h1>
+    <p>AI edition. How an agent writes a valid datapack (TAB-delimited, at most 3000 characters) and uploads it to tsconline.</p>
+    <nav>
+      <a href="/llms.txt">llms.txt (index for agents)</a>
+      <a href="/schema/column-fields.json">column-fields.json</a>
+      <a href="/examples/all-column-formats.txt">all-column-formats.txt</a>
+      <a href="/validate_datapack.py">validate_datapack.py</a>
+      <a href="/tsc-ai-manual.zip">Download zip</a>
+      <a href="/manual.md">manual.md</a>
+    </nav>
+  </header>
+  <main id="manual"><p>Loading the manual… If nothing appears, read <a href="/manual.md">manual.md</a>.</p></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script>
+  fetch("/manual.md")
+    .then(function (r) { return r.text(); })
+    .then(function (md) { document.getElementById("manual").innerHTML = marked.parse(md); })
+    .catch(function () {});
+</script>
+</body>
+</html>

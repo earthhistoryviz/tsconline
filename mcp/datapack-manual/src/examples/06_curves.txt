@@ -1,0 +1,13 @@
+Demo curve	point	100	255/245/230		on
+nopoints	line	200/230/255	-2	3	smoothed
+	50	0.5
+	52	1.2
+	54	-0.4
+	56	2.1
+	58	1.0
+
+Demo curve overlay	point-overlay	100
+rect	255/0/0	nofill	-2	3	smoothed
+	50	1.5
+	53	0.2
+	57	1.8

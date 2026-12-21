@@ -1,0 +1,63 @@
+chart title:	Napoleon's Campaigns 1796-1815
+age units:	ka
+SetTop:	0.1345
+SetBase:	0.154
+SetScale:	4000
+
+Napoleon	:	Status	Campaigns	Battles
+
+Status	block	90			on	Ages in ka before 1950: year = 1950 - 1000 x age
+	TOP	0.13453
+	Emperor (100 Days)	0.13478
+	Exile on Elba	0.13574
+	Emperor	0.14562
+	First Consul	0.15014
+	General	0.15383
+
+Campaigns	block	110			on
+	TOP	0.13453
+	Waterloo 1815	0.13484			230/190/150
+	Elba	0.13574
+	France 1814	0.136			230/190/150
+	Germany 1813	0.13705			230/190/150
+	Russia 1812	0.13752			230/190/150
+	Interwar	0.14021
+	Austria 1809	0.14073			230/190/150
+	Spain 1808-09	0.14115			230/190/150
+	Interwar	0.14249
+	Prussia-Poland	0.14323			230/190/150
+	Interwar	0.14401
+	Ulm-Austerlitz	0.14427			230/190/150
+	Interwar	0.14889
+	Italy 1800	0.14963			230/190/150
+	Coup & Consulate	0.15036
+	Egypt & Syria	0.15162			230/190/150
+	Interwar	0.15221
+	Italy 1796-97	0.15383			230/190/150
+
+Battles	event	150			on
+EVENT
+	Ligny, Waterloo 1815	0.13454		Won Ligny 16 Jun, lost Waterloo 18 Jun	200/0/0
+	Fall of Paris 1814	0.13576			200/0/0
+	Leipzig 1813	0.1362			200/0/0
+	Dresden 1813	0.13635
+	Lützen 1813	0.13667
+	Berezina 1812	0.13709
+	Retreat from Moscow	0.1372			200/0/0
+	Borodino 1812	0.13731
+	Wagram 1809	0.14049
+	Aspern-Essling 1809	0.14061			200/0/0
+	Somosierra 1808	0.14108
+	Bailén 1808	0.14144		Dupont's corps surrenders	200/0/0
+	Friedland 1807	0.14255
+	Eylau 1807	0.14289		Bloody draw	128/128/128
+	Jena-Auerstedt 1806	0.14321
+	Austerlitz 1805	0.14408
+	Ulm 1805	0.14421
+	Marengo 1800	0.14955
+	Acre 1799	0.15062		Siege abandoned	200/0/0
+	Pyramids 1798	0.15145
+	Rivoli 1797	0.15296
+	Arcole 1796	0.15312
+	Lodi 1796	0.15364
+	Montenotte 1796	0.15372

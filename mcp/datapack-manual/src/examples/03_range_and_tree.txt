@@ -1,0 +1,15 @@
+Demo ranges	range	100	250/240/210		on
+	Taxon alpha	52	TOP
+	Taxon alpha	55	rare
+	Taxon alpha	58	abundant
+	Taxon alpha	61	common
+	Taxon beta	50	TOP
+	Taxon beta	54	flood
+	Taxon beta	57	sample
+
+Demo tree	range		245/232/217		on
+	Parent form	52.0		Popup for parent
+	Parent form	56.0	branch	Child form		Europe	dashed	Branch to child	144/139/250	10
+	Parent form	63.0	frequent	Base of parent
+	Child form	50.0	TOP
+	Child form	56.0	common
